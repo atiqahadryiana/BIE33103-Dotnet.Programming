@@ -1,0 +1,44 @@
+# Visual Studio cache/options
+.vs/
+.vscode/
+
+# Build results
+bin/
+obj/
+Debug/
+Release/
+x64/
+x86/
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# Local History for Visual Studio
+.localhistory/
+
+# Visual Studio cache directory
+.vs/
+
+# Rider IDE cache
+.idea/
+*.sln.iml
+
+# NuGet packages
+*.nupkg
+*.snupkg
+packages/
+
+# Test Results
+TestResults/
+
+# Compiled C# files
+*.dll
+*.exe
+
+# Office files
+*.xlsx
+*.pdf

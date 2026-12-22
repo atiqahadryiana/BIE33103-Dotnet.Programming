@@ -1,0 +1,152 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .chart-container {
+        max-width: 600px;
+        margin: 30px auto;
+        padding: 20px;
+        background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(233, 30, 99, 0.15);
+    }
+
+    h2 {
+        text-align: center;
+        color: #c2185b;
+        font-size: 32px;
+        font-weight: 600;
+        margin-bottom: 30px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .button-container {
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    #showPieBtn {
+        background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 8px rgba(233, 30, 99, 0.3);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    #showPieBtn:hover {
+        background: linear-gradient(135deg, #c2185b 0%, #ad1457 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(233, 30, 99, 0.4);
+    }
+
+    #showPieBtn:active {
+        transform: translateY(0);
+    }
+
+    .canvas-wrapper {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+    }
+</style>
+
+<div class="chart-container">
+    <h2>?? Programme Summary - Pie Chart</h2>
+
+    <div class="button-container">
+        <input id="showPieBtn" value="Show Graph" type="button" />
+    </div>
+
+    <div class="canvas-wrapper">
+        <canvas id="pieChart"></canvas>
+    </div>
+</div>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="text/javascript">
+    let pieChartInstance = null;
+
+    $(function () {
+        $("#showPieBtn").click(function () {
+            $.ajax({
+                type: "POST",
+                url: "/ProgrammeSummary/GetProgrammeSummary",
+                data: "",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: OnSuccessResult,
+                error: OnError
+            });
+
+            function OnSuccessResult(data) {
+                var _data = data;
+                var _chartLabels = _data[0];
+                var _chartData = _data[1];
+
+                console.log(_chartLabels);
+                console.log(_chartData);
+
+                var pieColors = ["#ff1493", "#ff69b4", "#ffb6d9", "#ffc0cb", "#ffdbea", "#ffe0ec"];
+
+                // Destroy previous chart instance if it exists
+                if (pieChartInstance) {
+                    pieChartInstance.destroy();
+                }
+
+                const ctx = document.getElementById('pieChart');
+                pieChartInstance = new Chart(ctx, {
+                    type: "pie",
+                    data: {
+                        labels: _chartLabels,
+                        datasets: [{
+                            backgroundColor: pieColors,
+                            borderColor: "#c2185b",
+                            borderWidth: 2,
+                            data: _chartData
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: 'Student Distribution by Programme',
+                                font: {
+                                    size: 18,
+                                    weight: 'bold'
+                                },
+                                color: '#c2185b',
+                                padding: 15
+                            },
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    font: {
+                                        size: 14
+                                    },
+                                    color: '#c2185b',
+                                    padding: 15
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function OnError(err) {
+                console.error("Error: ", err);
+                alert("Failed to load chart data");
+            }
+        });
+    });
+</script>

@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Lab 6 Charts</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Lab_6.styles.css" asp-append-version="true" />
+    <style>
+        :root {
+            --primary-pink: #e91e63;
+            --dark-pink: #c2185b;
+            --light-pink: #fce4ec;
+            --lighter-pink: #f8bbd0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        header {
+            background: linear-gradient(90deg, #e91e63 0%, #c2185b 100%);
+            box-shadow: 0 2px 8px rgba(233, 30, 99, 0.3);
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #e91e63 0%, #c2185b 100%) !important;
+            padding: 1rem 0 !important;
+        }
+
+        .navbar-brand {
+            font-size: 24px !important;
+            font-weight: 700 !important;
+            color: white !important;
+            letter-spacing: 1px;
+        }
+
+        .navbar-brand:hover {
+            color: #ffd1dc !important;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            margin: 0 8px;
+            padding: 8px 16px !important;
+            border-radius: 5px;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+
+        main {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.2);
+            min-height: calc(100vh - 250px);
+        }
+
+        footer {
+            background: linear-gradient(90deg, #e91e63 0%, #c2185b 100%);
+            color: white !important;
+            margin-top: 50px;
+            padding: 20px 0;
+        }
+
+        footer a {
+            color: #ffd1dc;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--dark-pink);
+            font-weight: 600;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-pink);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--dark-pink);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">📊 Lab 6 Charts</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-lg-inline-flex justify-content-end">
+                    <ul class="navbar-nav flex-grow-1 justify-content-end">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">🏠 Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="ClassSummary" asp-action="ShowChart">📊 Bar Chart</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="ProgrammeSummary" asp-action="ShowPieChart">🥧 Pie Chart</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">ℹ️ About</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-center">
+        <div class="container">
+            <p>&copy; 2026 - <strong>Lab 6: Chart Visualization</strong> | ASP.NET Core MVC with Chart.js</p>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

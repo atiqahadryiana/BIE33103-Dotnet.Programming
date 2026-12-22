@@ -1,0 +1,176 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .chart-container {
+        max-width: 600px;
+        margin: 30px auto;
+        padding: 20px;
+        background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(233, 30, 99, 0.15);
+    }
+
+    h2 {
+        text-align: center;
+        color: #c2185b;
+        font-size: 32px;
+        font-weight: 600;
+        margin-bottom: 30px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .button-container {
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    #ID {
+        background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 8px rgba(233, 30, 99, 0.3);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    #ID:hover {
+        background: linear-gradient(135deg, #c2185b 0%, #ad1457 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(233, 30, 99, 0.4);
+    }
+
+    #ID:active {
+        transform: translateY(0);
+    }
+
+    .canvas-wrapper {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+    }
+</style>
+
+<div class="chart-container">
+    <h2>?? Class Summary - Bar Chart</h2>
+
+    <div class="button-container">
+        <input id="ID" value="Show Graph" type="button" />
+    </div>
+
+    <div class="canvas-wrapper">
+        <canvas id="myChart"></canvas>
+    </div>
+</div>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="text/javascript">
+    let chartInstance = null;
+
+    $(function () {
+        $("#ID").click(function () {
+            $.ajax({
+                type: "POST",
+                url: "/ClassSummary/GetClassSummary",
+                data: "",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: OnSuccessResult,
+                error: OnError
+            });
+
+            function OnSuccessResult(data) {
+                var _data = data;
+                var _chartLabels = _data[0];
+                var _chartData = _data[1];
+
+                console.log(_chartLabels);
+                console.log(_chartData);
+
+                var barColor = ["#ff1493", "#ff69b4", "#ffb6d9", "#ffc0cb"];
+
+                // Destroy previous chart instance if it exists
+                if (chartInstance) {
+                    chartInstance.destroy();
+                }
+
+                const ctx = document.getElementById('myChart');
+                chartInstance = new Chart(ctx, {
+                    type: "bar",
+                    data: {
+                        labels: _chartLabels,
+                        datasets: [{
+                            backgroundColor: barColor,
+                            borderColor: "#c2185b",
+                            borderWidth: 2,
+                            data: _chartData
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: 'Student Count by Programme',
+                                font: {
+                                    size: 18,
+                                    weight: 'bold'
+                                },
+                                color: '#c2185b',
+                                padding: 15
+                            },
+                            legend: {
+                                display: true,
+                                labels: {
+                                    font: {
+                                        size: 14
+                                    },
+                                    color: '#c2185b'
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    font: {
+                                        size: 12
+                                    },
+                                    color: '#c2185b'
+                                },
+                                grid: {
+                                    color: 'rgba(233, 30, 99, 0.1)'
+                                }
+                            },
+                            x: {
+                                ticks: {
+                                    font: {
+                                        size: 12
+                                    },
+                                    color: '#c2185b'
+                                },
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function OnError(err) {
+                console.error("Error: ", err);
+                alert("Failed to load chart data");
+            }
+        });
+    });
+</script>

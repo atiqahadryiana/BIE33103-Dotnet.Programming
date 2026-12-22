@@ -1,0 +1,42 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MasterPage.Master.cs" Inherits="Lab4.MasterPages.Site1" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <link href="../Styles/style.css" rel="stylesheet" type="text/css"/>
+    <title>
+        <asp:ContentPlaceHolder ID="title" runat="server">
+        </asp:ContentPlaceHolder>
+    </title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="wrapper">
+            <div class="menu">
+                <ul>
+                    <li><asp:HyperLink ID="hlLogin" runat="server" NavigateUrl="~/MasterPages/Login.aspx" Text="Login"></asp:HyperLink></li>
+                    <li><asp:HyperLink ID="hlContactUs" runat="server" NavigateUrl="~/MasterPages/ContactUs.aspx" Text="Contact Us"></asp:HyperLink></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Class</a></li>
+                    <li><a href="#">Gallery</a></li>
+                    <li><asp:HyperLink ID="hlHome" runat="server" NavigateUrl="~/MasterPages/Default.aspx" Text="Home"></asp:HyperLink></li>
+                </ul>
+            </div>
+        </div>
+        <div class="clear"></div>
+        <div class="content">
+            <div>
+                <asp:ContentPlaceHolder ID="body" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
+        </div>
+        <div class="clear"></div>
+        <div class="footer">
+            <h2>Copyright@BIE33103/BIK30603 Semester 1 2025/2026</h2>
+        </div>
+    </form>
+</body>
+</html>

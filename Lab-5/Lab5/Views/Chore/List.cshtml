@@ -1,0 +1,45 @@
+﻿@model List<Lab5.Models.Chore>
+
+@{
+    ViewData["Title"] = "List";
+}
+
+<h1>Chore</h1>
+
+<a asp-controller="Chore" asp-action="Add" class="btn btn-primary">Add Chore</a>
+<br />
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var chore in Model)
+    {
+        <tr>
+            <td>@chore.Id</td>
+            <td>@chore.Title</td>
+            <td>@chore.Description</td>
+            <td>@chore.DueDate.ToShortDateString()</td>
+            <td>@chore.Status</td>
+            <td>
+                <div class="d-flex justify-content-center">
+                    <a asp-controller="Chore" asp-action="Edit" asp-route-id="@chore.Id" class="btn btn-primary me-2">Edit</a>
+
+                    <form asp-controller="Chore" asp-action="Delete" asp-route-id="@chore.Id" method="post" style="display:inline">
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+

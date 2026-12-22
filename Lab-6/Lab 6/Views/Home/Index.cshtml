@@ -1,0 +1,132 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    .home-container {
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    .welcome-title {
+        font-size: 42px;
+        font-weight: 700;
+        color: #c2185b;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(233, 30, 99, 0.1);
+    }
+
+    .welcome-subtitle {
+        font-size: 18px;
+        color: #666;
+        margin-bottom: 40px;
+        line-height: 1.6;
+    }
+
+    .chart-links {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 40px;
+    }
+
+    .chart-card {
+        background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+        border-radius: 15px;
+        padding: 30px;
+        width: 280px;
+        box-shadow: 0 4px 15px rgba(233, 30, 99, 0.2);
+        transition: all 0.3s ease;
+        text-decoration: none;
+        color: inherit;
+        border: 2px solid transparent;
+        display: block;
+    }
+
+    .chart-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(233, 30, 99, 0.3);
+        border-color: #e91e63;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .chart-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+
+    .chart-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #c2185b;
+        margin-bottom: 10px;
+    }
+
+    .chart-description {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.5;
+    }
+
+    .feature-list {
+        background: white;
+        border-radius: 10px;
+        padding: 30px;
+        margin-top: 40px;
+        box-shadow: 0 2px 8px rgba(233, 30, 99, 0.1);
+    }
+
+    .feature-list h3 {
+        color: #c2185b;
+        margin-bottom: 20px;
+        font-size: 20px;
+    }
+
+    .feature-item {
+        text-align: left;
+        margin-bottom: 12px;
+        padding-left: 30px;
+        position: relative;
+        font-size: 15px;
+    }
+
+    .feature-item::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #e91e63;
+        font-weight: bold;
+        font-size: 18px;
+    }
+</style>
+
+<div class="home-container">
+    <h1 class="welcome-title">📊 Welcome to Lab 6</h1>
+    <p class="welcome-subtitle">
+        Chart Visualization with ASP.NET Core MVC & Chart.js
+    </p>
+
+    <div class="chart-links">
+        <a asp-controller="ClassSummary" asp-action="ShowChart" class="chart-card">
+            <div class="chart-icon">📊</div>
+            <div class="chart-title">Bar Chart</div>
+            <div class="chart-description">View student distribution by programme in a bar chart format</div>
+        </a>
+        <a asp-controller="ProgrammeSummary" asp-action="ShowPieChart" class="chart-card">
+            <div class="chart-icon">🥧</div>
+            <div class="chart-title">Pie Chart</div>
+            <div class="chart-description">View student distribution by programme in a pie chart format</div>
+        </a>
+    </div>
+
+    <div class="feature-list">
+        <h3>Features</h3>
+        <div class="feature-item">Interactive charts with Chart.js library</div>
+        <div class="feature-item">Real-time data visualization</div>
+        <div class="feature-item">Responsive design for all devices</div>
+        <div class="feature-item">Pink-themed modern interface</div>
+        <div class="feature-item">Sample data demonstration</div>
+    </div>
+</div>
